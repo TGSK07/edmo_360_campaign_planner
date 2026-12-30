@@ -21,14 +21,10 @@ From the Dashboard, click **+ New Event** to open the **EDMO AI** chat popup and
 ```bash
 # 1. Backend setup
 cd backend && python -m venv .venv && .venv\Scripts\activate && pip install -r requirements.txt
-
-# 2. Run backend (http://localhost:8000)
 uvicorn app.main:app --reload
 
-# 3. Frontend setup
+# 2. Frontend setup
 cd ../frontend && npm install
-
-# 4. Run frontend (http://localhost:3000)
 npm run dev
 ```
 
@@ -40,7 +36,12 @@ npm run dev
 
 ```mermaid
 flowchart LR
-    UI["React UI"] --> API["FastAPI API"] --> SVC["Services & Templates"] --> DB[("SQLite / Postgres")]
+    UI["React Frontend - Dashboard, AI Chat, Activity Logs"]
+    API["FastAPI Backend - JWT Auth and Role Checks"]
+    SVC["Services and Template Generator - Validation, Approvals, Launch"]
+    DB[("SQLite or PostgreSQL")]
+
+    UI --> API --> SVC --> DB
 ```
 
 ---
@@ -57,12 +58,16 @@ erDiagram
     USERS {
         int id PK
         string email
+        string full_name
         string role
     }
     BRIEFS {
         int id PK
-        string event_title
+        string event_type
         string program
+        string event_title
+        string event_datetime
+        string target_audience
         int registration_goal
         int paid_budget
     }
@@ -71,18 +76,25 @@ erDiagram
         int brief_id FK
         string channel
         int budget
+        int cpr
+        int estimated_registrations
+        bool selected
         string status
     }
     ASSETS {
         int id PK
         int brief_id FK
         string asset_type
+        string title
+        text content
         string approval_status
     }
     AUDIT_LOGS {
         int id PK
         int actor_id FK
         string action
+        string entity_type
+        text details
         datetime created_at
     }
 ```

@@ -13,8 +13,9 @@ export async function apiRequest(path, options = {}) {
     headers,
   });
 
+  const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(`API error: ${response.status}`);
+    throw new Error(data.detail || `API error: ${response.status}`);
   }
-  return response.json();
+  return data;
 }

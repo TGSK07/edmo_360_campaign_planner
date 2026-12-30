@@ -121,13 +121,13 @@ export default function Drafts() {
         <p className="muted">Auto-populated from your event brief using predefined channel templates.</p>
         <div className="rec-grid" style={{ marginTop: "1rem" }}>
           {adDrafts.map((d) => (
-            <div key={d.id} className="card" style={{ padding: "1rem", display: "grid", gap: "0.65rem" }}>
+            <div key={d.id} className="card rec-card" style={{ padding: "1rem" }}>
               <div className="rec-top">
                 <span className="font-medium">{d.title}</span>
                 <span className="badge">{d.approval_status}</span>
               </div>
               <textarea
-                rows={5}
+                rows={6}
                 value={d.content}
                 onChange={(e) => updateLocalContent(d.id, e.target.value)}
               />

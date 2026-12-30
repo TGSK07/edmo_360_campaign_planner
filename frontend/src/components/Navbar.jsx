@@ -3,11 +3,6 @@ import { useAuth } from "../context/AuthContext";
 
 const PLANNER_LINKS = [
   { to: "/dashboard", label: "Dashboard" },
-  { to: "/brief", label: "Event Briefs" },
-  { to: "/recommendations", label: "Recommendations" },
-  { to: "/drafts", label: "Drafts" },
-  { to: "/approvals", label: "Approvals" },
-  { to: "/launch", label: "Launch" },
   { to: "/audit-logs", label: "Activity Logs" },
 ];
 

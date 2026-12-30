@@ -8,11 +8,20 @@ from app.database import get_db
 from app.generators.template_generator import TemplateGenerator
 from app.models.asset import Asset
 from app.models.brief import Brief
+from app.models.campaign import Campaign
 from app.models.user import User
 from app.services.validation_service import validate_asset_content
 
 router = APIRouter(dependencies=[Depends(require_marketing_user)])
 generator = TemplateGenerator()
+
+CHANNEL_TO_ASSET_TYPE = {
+    "Meta Ads": "meta_ads",
+    "LinkedIn": "linkedin_ads",
+    "Google Search": "google_ads",
+    "Retargeting": "retargeting",
+    "Email": "email",
+}
 
 
 class AssetUpdate(BaseModel):
@@ -69,6 +78,16 @@ def generate_drafts(
             "registration_goal": brief.registration_goal,
         }
     )
+
+    campaigns = db.query(Campaign).filter(Campaign.brief_id == brief_id).all()
+    if campaigns:
+        selected_types = {
+            CHANNEL_TO_ASSET_TYPE[c.channel]
+            for c in campaigns
+            if c.selected and c.channel in CHANNEL_TO_ASSET_TYPE
+        }
+        allowed_types = selected_types | {"landing_page", "registration_form"}
+        generated = [item for item in generated if item["asset_type"] in allowed_types]
 
     saved: list[Asset] = []
     for item in generated:

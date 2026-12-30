@@ -25,13 +25,10 @@ cd backend && python -m venv .venv && .venv\Scripts\activate && pip install -r r
 # 2. Run backend (http://localhost:8000)
 uvicorn app.main:app --reload
 
-# 3. Run backend tests (11 tests)
-set PYTHONPATH=. && pytest -v
-
-# 4. Frontend setup
+# 3. Frontend setup
 cd ../frontend && npm install
 
-# 5. Run frontend (http://localhost:3000)
+# 4. Run frontend (http://localhost:3000)
 npm run dev
 ```
 

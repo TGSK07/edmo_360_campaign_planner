@@ -18,7 +18,7 @@ From the Dashboard, click **+ New Event** to open the **EDMO AI** chat popup and
 
 ## Demo Video
 
-<video src="assets/EDMO_DEMO.mp4" controls width="100%"></video>
+<video src="assets/EDMO_DEMO.mp4" autoplay loop muted playsinline controls width="100%"></video>
 
 If the video does not play inline, [watch EDMO_DEMO.mp4](assets/EDMO_DEMO.mp4).
 

@@ -2,10 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Session
 
+from app.api.audit import log_activity
 from app.core.security import require_marketing_user
 from app.database import get_db
 from app.models.brief import Brief
 from app.models.campaign import Campaign
+from app.models.user import User
 from app.services.campaign_service import get_or_generate_recommendations, list_campaigns
 
 router = APIRouter(dependencies=[Depends(require_marketing_user)])
@@ -60,7 +62,11 @@ def generate_recommendations(brief_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/approve")
-def approve_campaign_plan(payload: ApprovePlanRequest, db: Session = Depends(get_db)):
+def approve_campaign_plan(
+    payload: ApprovePlanRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_marketing_user),
+):
     updated: list[Campaign] = []
     for item in payload.items:
         campaign = (
@@ -81,6 +87,16 @@ def approve_campaign_plan(payload: ApprovePlanRequest, db: Session = Depends(get
     db.commit()
     for c in updated:
         db.refresh(c)
+
+    selected_channels = [c.channel for c in updated if c.selected]
+    log_activity(
+        db,
+        actor_id=current_user.id,
+        action="Campaign Plan Approved",
+        entity_type="campaign",
+        entity_id=payload.brief_id,
+        details=f"Approved {len(selected_channels)} channels: {', '.join(selected_channels)}",
+    )
 
     return {
         "message": "Campaign plan approved and saved.",

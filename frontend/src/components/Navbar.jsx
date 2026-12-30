@@ -8,7 +8,7 @@ const PLANNER_LINKS = [
   { to: "/drafts", label: "Drafts" },
   { to: "/approvals", label: "Approvals" },
   { to: "/launch", label: "Launch" },
-  { to: "/audit-logs", label: "Audit Logs" },
+  { to: "/audit-logs", label: "Activity Logs" },
 ];
 
 export default function Navbar() {

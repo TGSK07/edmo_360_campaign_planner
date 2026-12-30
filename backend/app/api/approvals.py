@@ -2,10 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from app.api.audit import log_activity
 from app.api.drafts import serialize_asset
 from app.core.security import require_marketing_user
 from app.database import get_db
 from app.models.asset import Asset
+from app.models.user import User
 from app.services.approval_service import decide_approval
 from app.services.validation_service import validate_asset_content
 
@@ -30,6 +32,7 @@ def submit_decision(
     asset_id: int,
     payload: ApprovalDecisionRequest,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_marketing_user),
 ):
     asset = db.query(Asset).filter(Asset.id == asset_id).first()
     if not asset:
@@ -51,4 +54,14 @@ def submit_decision(
     asset.approval_status = new_status
     db.commit()
     db.refresh(asset)
+
+    log_activity(
+        db,
+        actor_id=current_user.id,
+        action=f"Asset {new_status.capitalize()}",
+        entity_type="asset",
+        entity_id=asset.id,
+        details=f"{asset.title} marked as {new_status}",
+    )
+
     return {"message": f"Asset {new_status}.", "asset": serialize_asset(asset)}

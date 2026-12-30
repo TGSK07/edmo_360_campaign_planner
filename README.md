@@ -18,9 +18,9 @@ From the Dashboard, click **+ New Event** to open the **EDMO AI** chat popup and
 
 ## Demo Video
 
-<video src="https://drive.google.com/uc?export=download&id=1n6cfrgHcv1t8CXHnIISp5BCUcN2vue7U" autoplay loop muted playsinline controls width="100%"></video>
+[![Watch EDMO 360 Demo Video](https://drive.google.com/thumbnail?id=1n6cfrgHcv1t8CXHnIISp5BCUcN2vue7U&sz=w1000)](https://drive.google.com/file/d/1n6cfrgHcv1t8CXHnIISp5BCUcN2vue7U/view?usp=sharing)
 
-[Watch Demo Video on Google Drive](https://drive.google.com/file/d/1n6cfrgHcv1t8CXHnIISp5BCUcN2vue7U/view?usp=sharing)
+*Click the preview above to watch the full demo video on Google Drive.*
 
 ---
 

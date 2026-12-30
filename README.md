@@ -1,7 +1,7 @@
 # EDMO 360 Campaign Planner
 
 ## Project Overview
-A simple marketing campaign planner for university recruitment events, inspired by [goedmo.com](https://goedmo.com/).
+A simple marketing campaign planner for university recruitment events. (EDMO Assignment)
 
 From the Dashboard, click **+ New Event** to open the **EDMO AI** chat popup and complete the full flow:
 1. Create an event brief.
@@ -40,12 +40,7 @@ npm run dev
 
 ```mermaid
 flowchart LR
-    UI["React Frontend<br/>(Dashboard, AI Chat, Activity Logs)"]
-    API["FastAPI Backend<br/>(JWT Auth + Role Checks)"]
-    SVC["Services & Template Generator<br/>(Validation, Approvals, Launch)"]
-    DB[("SQLite / PostgreSQL")]
-
-    UI --> API --> SVC --> DB
+    UI["React UI"] --> API["FastAPI API"] --> SVC["Services & Templates"] --> DB[("SQLite / Postgres")]
 ```
 
 ---
@@ -59,11 +54,37 @@ erDiagram
     BRIEFS ||--o{ CAMPAIGNS : has
     BRIEFS ||--o{ ASSETS : has
 
-    USERS { int id PK; string email; string full_name; string role }
-    BRIEFS { int id PK; string event_type; string program; string event_title; string event_datetime; string target_audience; int registration_goal; int paid_budget }
-    CAMPAIGNS { int id PK; int brief_id FK; string channel; int budget; int cpr; int estimated_registrations; bool selected; string status }
-    ASSETS { int id PK; int brief_id FK; string asset_type; string title; text content; string approval_status }
-    AUDIT_LOGS { int id PK; int actor_id FK; string action; string entity_type; text details; datetime created_at }
+    USERS {
+        int id PK
+        string email
+        string role
+    }
+    BRIEFS {
+        int id PK
+        string event_title
+        string program
+        int registration_goal
+        int paid_budget
+    }
+    CAMPAIGNS {
+        int id PK
+        int brief_id FK
+        string channel
+        int budget
+        string status
+    }
+    ASSETS {
+        int id PK
+        int brief_id FK
+        string asset_type
+        string approval_status
+    }
+    AUDIT_LOGS {
+        int id PK
+        int actor_id FK
+        string action
+        datetime created_at
+    }
 ```
 
 ---

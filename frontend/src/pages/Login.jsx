@@ -6,8 +6,9 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [blockedPopup, setBlockedPopup] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const navigate = useNavigate();
 
   async function handleSubmit(event) {
@@ -19,7 +20,8 @@ export default function Login() {
       if (user.role === ROLES.MARKETING_USER) {
         navigate("/dashboard", { replace: true });
       } else {
-        navigate("/dashboard", { replace: true });
+        logout();
+        setBlockedPopup(true);
       }
     } catch (err) {
       setError(err.message || "Login failed.");
@@ -92,6 +94,27 @@ export default function Login() {
           Admissions Advisor (blocked): <code>advisor@edmo.edu</code>
         </button>
       </div>
+
+      {blockedPopup && (
+        <div className="modal-backdrop">
+          <div className="card modal-card">
+            <h3 style={{ margin: 0, color: "#b91c1c" }}>Access Denied</h3>
+            <p className="muted">
+              Your account role (<strong>Admissions Advisor</strong>) is not allowed to
+              access the EDMO 360 Campaign Planner.
+            </p>
+            <div style={{ display: "flex", justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setBlockedPopup(false)}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
